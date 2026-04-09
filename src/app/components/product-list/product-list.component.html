@@ -1,0 +1,26 @@
+<section class="product-list-page">
+  <div class="page-header">
+    <h1>Our Products</h1>
+    <p class="subtitle">Discover our curated selection of premium tech products</p>
+  </div>
+
+  @if (notificationVisible) {
+    <div class="notification" role="alert">
+      <span class="notification-icon">✓</span>
+      {{ notification }}
+    </div>
+  }
+
+  <div class="product-grid">
+    @if (products$ | async; as products) {
+      @for (product of products; track product.id) {
+        <app-product-item
+          [product]="product"
+          (addToCart)="onAddToCart($event)"
+        ></app-product-item>
+      }
+    } @else {
+      <p class="loading-text">Loading products...</p>
+    }
+  </div>
+</section>

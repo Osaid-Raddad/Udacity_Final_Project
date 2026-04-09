@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "name": "Laptop Pro 15",
+    "price": 1299.99,
+    "description": "High-performance laptop with a stunning 15-inch 4K display, 16GB DDR5 RAM, 512GB NVMe SSD, and Intel Core i7 processor. Designed for professionals who demand speed and reliability.",
+    "url": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600&q=80",
+    "quantity": 10
+  },
+  {
+    "id": 2,
+    "name": "Wireless Headphones",
+    "price": 199.99,
+    "description": "Premium over-ear wireless headphones with active noise cancellation, 30-hour battery life, and studio-quality audio. Foldable design with plush ear cushions for all-day comfort.",
+    "url": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&q=80",
+    "quantity": 25
+  },
+  {
+    "id": 3,
+    "name": "Smart Watch Series X",
+    "price": 449.99,
+    "description": "Next-generation smartwatch with advanced health monitoring, built-in GPS, always-on retina display, and up to 7-day battery life. Water-resistant and compatible with iOS and Android.",
+    "url": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&q=80",
+    "quantity": 15
+  },
+  {
+    "id": 4,
+    "name": "Mechanical Keyboard",
+    "price": 149.99,
+    "description": "Compact tenkeyless mechanical keyboard featuring Cherry MX Red switches, per-key RGB backlighting, and a durable aluminum top frame. N-key rollover ensures every keystroke is registered.",
+    "url": "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=600&q=80",
+    "quantity": 30
+  },
+  {
+    "id": 5,
+    "name": "4K Webcam Pro",
+    "price": 89.99,
+    "description": "Ultra HD 4K webcam with advanced autofocus, dual noise-cancelling microphone array, and a 90-degree wide-angle lens. Plug-and-play USB-C connectivity for crystal-clear video calls.",
+    "url": "https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=600&q=80",
+    "quantity": 20
+  },
+  {
+    "id": 6,
+    "name": "Portable SSD 1TB",
+    "price": 119.99,
+    "description": "Blazing-fast portable solid-state drive with 1050MB/s read speed, USB-C 3.2 Gen 2 connectivity, and a rugged shock-resistant casing. Compact enough to fit in your pocket.",
+    "url": "https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=600&q=80",
+    "quantity": 40
+  }
+]

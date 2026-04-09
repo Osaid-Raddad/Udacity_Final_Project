@@ -1,0 +1,264 @@
+<section class="checkout-page">
+  <div class="page-header">
+    <h1>Checkout</h1>
+    <a routerLink="/cart" class="back-link">← Back to Cart</a>
+  </div>
+
+  @if (cartItems.length === 0) {
+    <div class="empty-cart-notice">
+      <p>Your cart is empty. <a routerLink="/">Shop now</a></p>
+    </div>
+  } @else {
+    <div class="checkout-layout">
+      <form #checkoutForm="ngForm" (ngSubmit)="onSubmit(checkoutForm)" novalidate class="checkout-form">
+
+        <!-- Personal Information -->
+        <div class="form-section">
+          <h2>Personal Information</h2>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="firstName">First Name *</label>
+              <input
+                type="text"
+                id="firstName"
+                name="firstName"
+                [(ngModel)]="formData.firstName"
+                #firstName="ngModel"
+                required
+                minlength="2"
+                [class.input-error]="submitted && firstName.invalid"
+              />
+              @if (submitted && firstName.errors?.['required']) {
+                <span class="error-msg">First name is required.</span>
+              }
+              @if (submitted && firstName.errors?.['minlength']) {
+                <span class="error-msg">First name must be at least 2 characters.</span>
+              }
+            </div>
+            <div class="form-group">
+              <label for="lastName">Last Name *</label>
+              <input
+                type="text"
+                id="lastName"
+                name="lastName"
+                [(ngModel)]="formData.lastName"
+                #lastName="ngModel"
+                required
+                minlength="2"
+                [class.input-error]="submitted && lastName.invalid"
+              />
+              @if (submitted && lastName.errors?.['required']) {
+                <span class="error-msg">Last name is required.</span>
+              }
+              @if (submitted && lastName.errors?.['minlength']) {
+                <span class="error-msg">Last name must be at least 2 characters.</span>
+              }
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              [(ngModel)]="formData.email"
+              #email="ngModel"
+              required
+              email
+              [class.input-error]="submitted && email.invalid"
+            />
+            @if (submitted && email.errors?.['required']) {
+              <span class="error-msg">Email is required.</span>
+            }
+            @if (submitted && email.errors?.['email']) {
+              <span class="error-msg">Please enter a valid email address.</span>
+            }
+          </div>
+        </div>
+
+        <!-- Shipping Address -->
+        <div class="form-section">
+          <h2>Shipping Address</h2>
+          <div class="form-group">
+            <label for="address">Street Address *</label>
+            <input
+              type="text"
+              id="address"
+              name="address"
+              [(ngModel)]="formData.address"
+              #address="ngModel"
+              required
+              minlength="5"
+              [class.input-error]="submitted && address.invalid"
+            />
+            @if (submitted && address.errors?.['required']) {
+              <span class="error-msg">Address is required.</span>
+            }
+            @if (submitted && address.errors?.['minlength']) {
+              <span class="error-msg">Please enter a valid address.</span>
+            }
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="city">City *</label>
+              <input
+                type="text"
+                id="city"
+                name="city"
+                [(ngModel)]="formData.city"
+                #city="ngModel"
+                required
+                [class.input-error]="submitted && city.invalid"
+              />
+              @if (submitted && city.errors?.['required']) {
+                <span class="error-msg">City is required.</span>
+              }
+            </div>
+            <div class="form-group">
+              <label for="state">State *</label>
+              <input
+                type="text"
+                id="state"
+                name="state"
+                [(ngModel)]="formData.state"
+                #state="ngModel"
+                required
+                maxlength="2"
+                placeholder="e.g. CA"
+                [class.input-error]="submitted && state.invalid"
+              />
+              @if (submitted && state.errors?.['required']) {
+                <span class="error-msg">State is required.</span>
+              }
+            </div>
+            <div class="form-group">
+              <label for="zip">ZIP Code *</label>
+              <input
+                type="text"
+                id="zip"
+                name="zip"
+                [(ngModel)]="formData.zip"
+                #zip="ngModel"
+                required
+                pattern="[0-9]{5}"
+                placeholder="e.g. 90210"
+                [class.input-error]="submitted && zip.invalid"
+              />
+              @if (submitted && zip.errors?.['required']) {
+                <span class="error-msg">ZIP code is required.</span>
+              }
+              @if (submitted && zip.errors?.['pattern']) {
+                <span class="error-msg">ZIP must be 5 digits.</span>
+              }
+            </div>
+          </div>
+        </div>
+
+        <!-- Payment Information -->
+        <div class="form-section">
+          <h2>Payment Details</h2>
+          <div class="form-group">
+            <label for="cardNumber">Card Number *</label>
+            <input
+              type="text"
+              id="cardNumber"
+              name="cardNumber"
+              [(ngModel)]="formData.cardNumber"
+              #cardNumber="ngModel"
+              required
+              pattern="[0-9]{16}"
+              maxlength="16"
+              placeholder="16-digit card number"
+              [class.input-error]="submitted && cardNumber.invalid"
+            />
+            @if (submitted && cardNumber.errors?.['required']) {
+              <span class="error-msg">Card number is required.</span>
+            }
+            @if (submitted && cardNumber.errors?.['pattern']) {
+              <span class="error-msg">Card number must be 16 digits.</span>
+            }
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="cardExpiry">Expiry Date *</label>
+              <input
+                type="text"
+                id="cardExpiry"
+                name="cardExpiry"
+                [(ngModel)]="formData.cardExpiry"
+                #cardExpiry="ngModel"
+                required
+                pattern="(0[1-9]|1[0-2])\/[0-9]{2}"
+                placeholder="MM/YY"
+                [class.input-error]="submitted && cardExpiry.invalid"
+              />
+              @if (submitted && cardExpiry.errors?.['required']) {
+                <span class="error-msg">Expiry date is required.</span>
+              }
+              @if (submitted && cardExpiry.errors?.['pattern']) {
+                <span class="error-msg">Format must be MM/YY.</span>
+              }
+            </div>
+            <div class="form-group">
+              <label for="cardCvv">CVV *</label>
+              <input
+                type="text"
+                id="cardCvv"
+                name="cardCvv"
+                [(ngModel)]="formData.cardCvv"
+                #cardCvv="ngModel"
+                required
+                pattern="[0-9]{3,4}"
+                maxlength="4"
+                placeholder="3-4 digits"
+                [class.input-error]="submitted && cardCvv.invalid"
+              />
+              @if (submitted && cardCvv.errors?.['required']) {
+                <span class="error-msg">CVV is required.</span>
+              }
+              @if (submitted && cardCvv.errors?.['pattern']) {
+                <span class="error-msg">CVV must be 3-4 digits.</span>
+              }
+            </div>
+          </div>
+        </div>
+
+        @if (submitted && checkoutForm.invalid) {
+          <div class="form-error-summary" role="alert">
+            Please fix the errors above before submitting.
+          </div>
+        }
+
+        <button type="submit" class="btn btn-submit">
+          Place Order — {{ total | currency }}
+        </button>
+      </form>
+
+      <!-- Order Summary -->
+      <aside class="order-summary">
+        <h2>Order Summary</h2>
+        @for (item of cartItems; track item.product.id) {
+          <div class="summary-item">
+            <img [src]="item.product.url" [alt]="item.product.name" class="summary-item-img" />
+            <div class="summary-item-info">
+              <p class="summary-item-name">{{ item.product.name }}</p>
+              <p class="summary-item-qty">Qty: {{ item.quantity }}</p>
+            </div>
+            <span class="summary-item-price">
+              {{ item.product.price * item.quantity | currency }}
+            </span>
+          </div>
+        }
+        <div class="summary-divider"></div>
+        <div class="summary-row">
+          <span>Shipping</span>
+          <span class="free">FREE</span>
+        </div>
+        <div class="summary-total">
+          <strong>Total</strong>
+          <strong>{{ total | currency }}</strong>
+        </div>
+      </aside>
+    </div>
+  }
+</section>

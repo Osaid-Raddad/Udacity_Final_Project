@@ -1,0 +1,66 @@
+<section class="cart-page">
+  <div class="page-header">
+    <h1>Shopping Cart</h1>
+    <a routerLink="/" class="continue-shopping">← Continue Shopping</a>
+  </div>
+
+  @if (cartItems.length > 0) {
+    <div class="cart-layout">
+      <div class="cart-items">
+        @for (item of cartItems; track item.product.id) {
+          <div class="cart-item">
+            <img [src]="item.product.url" [alt]="item.product.name" class="cart-item-image" />
+            <div class="cart-item-details">
+              <h3 class="cart-item-name">{{ item.product.name }}</h3>
+              <p class="cart-item-price">{{ item.product.price | currency }} each</p>
+              <div class="cart-item-actions">
+                <div class="quantity-selector">
+                  <label [for]="'cart-qty-' + item.product.id">Qty:</label>
+                  <select
+                    [id]="'cart-qty-' + item.product.id"
+                    [value]="item.quantity"
+                    (change)="onUpdateQuantity(item.product.id, $event)"
+                  >
+                    @for (n of quantities; track n) {
+                      <option [value]="n" [selected]="n === item.quantity">{{ n }}</option>
+                    }
+                  </select>
+                </div>
+                <button class="btn btn-danger" (click)="onRemoveItem(item.product.id)">
+                  Remove
+                </button>
+              </div>
+            </div>
+            <div class="cart-item-subtotal">
+              {{ item.product.price * item.quantity | currency }}
+            </div>
+          </div>
+        }
+      </div>
+
+      <div class="cart-summary">
+        <h2>Order Summary</h2>
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span>{{ total | currency }}</span>
+        </div>
+        <div class="summary-row">
+          <span>Shipping</span>
+          <span class="free-shipping">FREE</span>
+        </div>
+        <div class="summary-row summary-total">
+          <strong>Total</strong>
+          <strong>{{ total | currency }}</strong>
+        </div>
+        <a routerLink="/checkout" class="btn btn-checkout">Proceed to Checkout</a>
+      </div>
+    </div>
+  } @else {
+    <div class="empty-cart">
+      <div class="empty-cart-icon">🛒</div>
+      <h2>Your cart is empty</h2>
+      <p>Add some products to get started!</p>
+      <a routerLink="/" class="btn btn-primary">Shop Now</a>
+    </div>
+  }
+</section>

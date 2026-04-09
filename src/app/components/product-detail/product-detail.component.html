@@ -1,0 +1,61 @@
+@let product = (product$ | async);
+
+@if (product === null) {
+  <div class="not-found">
+    <p>Loading product...</p>
+  </div>
+} @else if (product) {
+  <section class="product-detail-page">
+    <a routerLink="/" class="back-link">← Back to Products</a>
+
+    @if (notificationVisible) {
+      <div class="notification" role="alert">
+        <span>✓</span> {{ notification }}
+      </div>
+    }
+
+    <div class="product-detail-card">
+      <div class="product-detail-image">
+        <img [src]="product.url" [alt]="product.name" />
+      </div>
+      <div class="product-detail-info">
+        <h1 class="product-name">{{ product.name }}</h1>
+        <p class="product-price">{{ product.price | currency }}</p>
+        <p class="product-description">{{ product.description }}</p>
+
+        <div class="stock-info">
+          <span class="in-stock">✓ In Stock</span>
+          <span class="stock-count">({{ product.quantity }} available)</span>
+        </div>
+
+        <div class="add-to-cart-section">
+          <div class="quantity-selector">
+            <label for="detail-qty">Quantity:</label>
+            <select
+              id="detail-qty"
+              [ngModel]="selectedQuantity"
+              (ngModelChange)="onQuantityChange($event)"
+            >
+              @for (n of quantities; track n) {
+                <option [value]="n">{{ n }}</option>
+              }
+            </select>
+          </div>
+          <button
+            class="btn btn-primary btn-large"
+            (click)="onAddToCart(product)"
+          >
+            Add to Cart
+          </button>
+        </div>
+
+        <a routerLink="/cart" class="view-cart-link">View Cart →</a>
+      </div>
+    </div>
+  </section>
+} @else {
+  <div class="not-found">
+    <p>Product not found.</p>
+    <a routerLink="/" class="btn btn-primary">Back to Store</a>
+  </div>
+}
