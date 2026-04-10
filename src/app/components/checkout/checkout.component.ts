@@ -2,12 +2,13 @@ import { Component, OnInit } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { FormsModule, NgForm } from '@angular/forms';
 import { CurrencyPipe } from '@angular/common';
+import { CommonModule } from '@angular/common';
 import { CartService } from '../../services/cart.service';
 import { CartItem } from '../../models/cart-item.model';
 
 @Component({
   selector: 'app-checkout',
-  imports: [RouterLink, FormsModule, CurrencyPipe],
+  imports: [RouterLink, FormsModule, CurrencyPipe, CommonModule],
   templateUrl: './checkout.component.html',
   styleUrl: './checkout.component.css',
 })

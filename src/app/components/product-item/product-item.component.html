@@ -14,9 +14,7 @@
           [ngModel]="selectedQuantity"
           (ngModelChange)="onQuantityChange($event)"
         >
-          @for (n of quantities; track n) {
-            <option [value]="n">{{ n }}</option>
-          }
+          <option *ngFor="let n of quantities" [value]="n">{{ n }}</option>
         </select>
       </div>
       <button class="btn btn-primary" (click)="onAddToCart()">Add to Cart</button>

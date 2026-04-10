@@ -1,12 +1,14 @@
 import { Component, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CurrencyPipe } from '@angular/common';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { CartService } from '../../services/cart.service';
 import { CartItem } from '../../models/cart-item.model';
 
 @Component({
   selector: 'app-cart',
-  imports: [RouterLink, CurrencyPipe],
+  imports: [RouterLink, CurrencyPipe, CommonModule, FormsModule],
   templateUrl: './cart.component.html',
   styleUrl: './cart.component.css',
 })
@@ -27,9 +29,8 @@ export class CartComponent implements OnInit {
     this.cartService.removeFromCart(productId);
   }
 
-  onUpdateQuantity(productId: number, event: Event): void {
-    const value = Number((event.target as HTMLSelectElement).value);
-    this.cartService.updateQuantity(productId, value);
+  onUpdateQuantity(productId: number, quantity: number): void {
+    this.cartService.updateQuantity(productId, quantity);
   }
 
   get quantities(): number[] {

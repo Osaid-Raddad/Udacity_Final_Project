@@ -21,8 +21,10 @@ npm install
 ## Running the App
 
 ```bash
-ng serve
+npx ng serve
 ```
+
+(If you have Angular CLI installed globally, `ng serve` works too.)
 
 Open `http://localhost:4200/` in your browser. The app hot-reloads on file changes.
 

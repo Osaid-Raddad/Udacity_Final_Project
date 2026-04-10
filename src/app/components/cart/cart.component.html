@@ -7,8 +7,7 @@
   @if (cartItems.length > 0) {
     <div class="cart-layout">
       <div class="cart-items">
-        @for (item of cartItems; track item.product.id) {
-          <div class="cart-item">
+        <div class="cart-item" *ngFor="let item of cartItems">
             <img [src]="item.product.url" [alt]="item.product.name" class="cart-item-image" />
             <div class="cart-item-details">
               <h3 class="cart-item-name">{{ item.product.name }}</h3>
@@ -18,12 +17,10 @@
                   <label [for]="'cart-qty-' + item.product.id">Qty:</label>
                   <select
                     [id]="'cart-qty-' + item.product.id"
-                    [value]="item.quantity"
-                    (change)="onUpdateQuantity(item.product.id, $event)"
+                    [ngModel]="item.quantity"
+                    (ngModelChange)="onUpdateQuantity(item.product.id, $event)"
                   >
-                    @for (n of quantities; track n) {
-                      <option [value]="n" [selected]="n === item.quantity">{{ n }}</option>
-                    }
+                    <option *ngFor="let n of quantities" [ngValue]="n">{{ n }}</option>
                   </select>
                 </div>
                 <button class="btn btn-danger" (click)="onRemoveItem(item.product.id)">
@@ -35,7 +32,6 @@
               {{ item.product.price * item.quantity | currency }}
             </div>
           </div>
-        }
       </div>
 
       <div class="cart-summary">

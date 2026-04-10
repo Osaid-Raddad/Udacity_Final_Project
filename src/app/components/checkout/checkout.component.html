@@ -237,18 +237,16 @@
       <!-- Order Summary -->
       <aside class="order-summary">
         <h2>Order Summary</h2>
-        @for (item of cartItems; track item.product.id) {
-          <div class="summary-item">
-            <img [src]="item.product.url" [alt]="item.product.name" class="summary-item-img" />
-            <div class="summary-item-info">
-              <p class="summary-item-name">{{ item.product.name }}</p>
-              <p class="summary-item-qty">Qty: {{ item.quantity }}</p>
-            </div>
-            <span class="summary-item-price">
-              {{ item.product.price * item.quantity | currency }}
-            </span>
+        <div class="summary-item" *ngFor="let item of cartItems">
+          <img [src]="item.product.url" [alt]="item.product.name" class="summary-item-img" />
+          <div class="summary-item-info">
+            <p class="summary-item-name">{{ item.product.name }}</p>
+            <p class="summary-item-qty">Qty: {{ item.quantity }}</p>
           </div>
-        }
+          <span class="summary-item-price">
+            {{ item.product.price * item.quantity | currency }}
+          </span>
+        </div>
         <div class="summary-divider"></div>
         <div class="summary-row">
           <span>Shipping</span>
